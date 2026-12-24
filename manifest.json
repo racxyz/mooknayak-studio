@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "द मूकनायक न्यूज़रूम",
-  "version": "4.1.1",
+  "version": "4.2.0",
   "permissions": [
     "storage",
     "scripting",
@@ -14,7 +14,7 @@
     "http://127.0.0.1/*"
   ],
   "action": {
-    "default_title": "खबर से पाँच ग्राफ़िक्स बनाएं"
+    "default_title": "खबर से दस ग्राफ़िक्स बनाएं"
   },
   "background": {
     "service_worker": "extension.js"

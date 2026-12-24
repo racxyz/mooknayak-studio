@@ -85,7 +85,7 @@ let o=await pending
 if(id!==request||d!==base||before!==JSON.stringify(d.caps)){if(id===request)setProgress('आपके संपादन सुरक्षित हैं।');return}
 d={...base,head:o.head,desc:o.desc,method:(a.sent?'खुले पेज से मिली खबर · ':a.pasted?'पेस्ट की गई खबर · ':a.xml?'XML · ':'')+o.method,caps:undefined}
 if(o.generated)d.caps=o.generated.map(c=>[c,u,o.hashtags.length>=2?o.hashtags.join(' '):tags()].join('\n\n'))
-await render();if(id===request)setProgress(pic?'पाँच डिज़ाइन तैयार हैं। प्रकाशन से पहले विवरण जाँचें।':'खबर मिली, मूल फोटो नहीं मिली। डिज़ाइन बदलें से जोड़ें।')
+await render();if(id===request)setProgress(pic?'दस डिज़ाइन तैयार हैं। प्रकाशन से पहले विवरण जाँचें।':'खबर मिली, मूल फोटो नहीं मिली। डिज़ाइन बदलें से जोड़ें।')
 }catch(e){if(id!==request)return
 if(a?.head){setProgress('खबर मिली लेकिन डिज़ाइन नहीं बना। फोटो बदलकर फिर कोशिश करें।');return}
 setProgress('वेबसाइट ने लिंक से सीधे पढ़ने की अनुमति नहीं दी। नीचे के दो कदम करें।')

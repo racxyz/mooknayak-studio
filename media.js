@@ -65,14 +65,14 @@ if($('zoom'))$('zoom').value=1
 $('thumb').src=pic;$('thumb').hidden=false
 el.textContent='फोटो तैयार है · '+im.naturalWidth+' × '+im.naturalHeight;preview()
 }else{
-request++;d={...d,pic,x:.5,y:.5,zoom:1};dialog.close();await render();setProgress('फोटो पाँचों डिज़ाइन में लग गई है।')}
+request++;d={...d,pic,x:.5,y:.5,zoom:1};dialog.close();await render();setProgress('फोटो सभी डिज़ाइन में लग गई है।')}
 }catch(e){el.textContent=e.message?.includes('45')?e.message:'फोटो नहीं खुली। JPG, PNG या WebP फ़ाइल चुनें। HEIC को पहले JPG में बदलें।'}
 finally{if(button&&id===preparing)button.disabled=false}}
 document.addEventListener('change',e=>{if(e.target.id==='localPic')handlePhoto(e.target.files[0])})
 document.addEventListener('dragover',e=>{if($('localPic'))e.preventDefault()})
 document.addEventListener('drop',e=>{if($('localPic')){e.preventDefault();handlePhoto(e.dataTransfer.files[0])}})
 document.addEventListener('paste',e=>{if($('localPic')&&e.clipboardData.files.length){e.preventDefault();handlePhoto(e.clipboardData.files[0])}})
-actions.directPhoto=()=>{staged=null;modal('पाँचों डिज़ाइन की फोटो बदलें',photoPicker())}
+actions.directPhoto=()=>{staged=null;modal('दसों डिज़ाइन की फोटो बदलें',photoPicker())}
 actions.xml=()=>{
 let url=$('url').value.trim()
 modal('XML फ़ीड से खबर',field('खबर का पूरा लिंक','articleXml',url)+field('इस संस्करण का फ़ीड पता (वैकल्पिक)','feedUrl',valid(url)?get('xml-'+new URL(url).origin,''):'')+'<label>या सहेजी हुई XML, RSS या Atom फ़ाइल चुनें<input type=file id=feedFile accept=".xml,.rss,.atom,application/xml,text/xml"></label><small>सिर्फ़ इसी लेख का मिलान होगा। हर साइटमैप में फोटो या सार नहीं होता।</small>'+btn('readXML','खबर खोजें','search','primary')+'<div id=xmlMessage role=status></div>')}

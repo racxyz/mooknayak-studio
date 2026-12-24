@@ -2,7 +2,7 @@
 
 Live: https://racxyz.github.io/mooknayak-studio/
 
-Turns a story from the Hindi, English or Marathi site into five branded graphics with captions and hashtags.
+Turns a story from the Hindi, English or Marathi site into ten branded graphics with captions and hashtags.
 
 ## Getting a story in
 themooknayak.com does not let other sites read its pages, and it shows a Cloudflare check. So the story is read in the editor's own browser:
@@ -12,7 +12,7 @@ themooknayak.com does not let other sites read its pages, and it shows a Cloudfl
 3. Copy and paste the story text.
 
 ## Files
-- `design.js` – the five layouts and the caption writer
+- `design.js` – the ten layouts and the caption writer
 - `publish.js` – publishing centre and WhatsApp centre
 - `helper.js` – bookmark button and helper download
 - `reader.js`, `media.js`, `paste.js`, `auto.js` – reading a story
