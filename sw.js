@@ -1,4 +1,4 @@
-const key='mookstudio-51'
+const key='mookstudio-52'
 const files=['./','index.html','style.css','design.js','publish.js','app.js','media.js','reader.js','auto.js','paste.js','helper.js','icons.js','zip.js','logo.png','photo.jpg','icon.png','app.webmanifest','NotoSansDevanagari-Bold.ttf','NotoSansDevanagari-Regular.ttf']
 self.oninstall=e=>e.waitUntil(caches.open(key).then(c=>c.addAll(files.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))
 // Other tools share this origin, so remove only this studio's old caches.

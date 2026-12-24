@@ -33,7 +33,8 @@ function wa(){
 let can=canSend(),web=k=>accounts[k]?link(accounts[k],net[k]+' खोलें'):net[k]+' का लिंक अभी नहीं जोड़ा गया'
 modal('व्हाट्सऐप केंद्र',btn('multi','पाँचों ग्राफ़िक्स + खबर का लिंक भेजें','send','primary')+'<p>'+(can?'खुले शेयर मेन्यू में व्हाट्सऐप चुनें, फिर ग्रुप और चैनल दोनों चुनकर भेजें। सूची में चैनल न दिखे तो नीचे से खोलें।':'यह ब्राउज़र सीधे फ़ाइल नहीं भेज सकता। पाँचों तस्वीरें डाउनलोड होंगी और कैप्शन व लिंक कॉपी होगा। फिर नीचे से ग्रुप या चैनल खोलकर उन्हें डालें।')+'</p>'+[5,6].map(k=>'<div class=entry>'+web(k)+'</div>').join('')+'<div class=row>'+btn('copy','कैप्शन और लिंक कॉपी करें','copy','outline')+link('https://web.whatsapp.com/','व्हाट्सऐप वेब')+btn('accounts','ग्रुप और चैनल जोड़ें','plus')+'</div>')}
 function canSend(){try{return !!navigator.canShare?.({files:[new File(['x'],'x.png',{type:'image/png'})]})}catch{return false}}
-async function saveFive(){for(let i=0;i<5;i++){download(await blob(i),'Mooknayak-'+(i+1)+'.png');await new Promise(r=>setTimeout(r,250))}}
+// Encoding takes a second or more per image, so prepare all five first and show progress while saving.
+async function saveFive(){let files=await Promise.all([0,1,2,3,4].map(blob));for(let i=0;i<5;i++){if(i)await new Promise(r=>setTimeout(r,900));note('डाउनलोड हो रहा है… '+(i+1)+'/5');download(files[i],'Mooknayak-'+(i+1)+'.png')}}
 async function native(multi){
 let text=d.caps[sel]
 if(!canSend()){await copyText(text);if(multi)await saveFive();else download(await blob(sel),'Mooknayak-'+(sel+1)+'.png');return note('तस्वीर डाउनलोड हो गई और कैप्शन कॉपी है। अब ऐप में डालें।')}
