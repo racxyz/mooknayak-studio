@@ -1,1 +1,6 @@
-const key='mooknayak-4';self.oninstall=e=>e.waitUntil(caches.open(key).then(c=>c.addAll(['./','index.html','style.css','paste.js','media.js','reader.js','auto.js','app.js','icons.js','zip.js','logo.png','photo.jpg','icon.png','NotoSansDevanagari-Bold.ttf','NotoSansDevanagari-Regular.ttf'])));self.onfetch=e=>{if(e.request.url.startsWith(self.registration.scope))e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))}
+const key='mookstudio-5'
+const files=['./','index.html','style.css','design.js','publish.js','app.js','media.js','reader.js','auto.js','paste.js','helper.js','icons.js','zip.js','logo.png','photo.jpg','icon.png','app.webmanifest','NotoSansDevanagari-Bold.ttf','NotoSansDevanagari-Regular.ttf']
+self.oninstall=e=>e.waitUntil(caches.open(key).then(c=>c.addAll(files)).then(()=>self.skipWaiting()))
+// Other tools share this origin, so remove only this studio's old caches.
+self.onactivate=e=>e.waitUntil(caches.keys().then(all=>Promise.all(all.filter(k=>k.startsWith('mookstudio-')&&k!==key).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))
+self.onfetch=e=>{if(e.request.method==='GET'&&e.request.url.startsWith(self.registration.scope))e.respondWith(fetch(e.request,{cache:'no-cache'}).catch(()=>caches.open(key).then(c=>c.match(e.request,{ignoreSearch:true}))))}

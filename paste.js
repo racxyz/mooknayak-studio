@@ -20,7 +20,7 @@ if(!body.length)body=lines.slice(start>=0?start+1:0)
 let out=[]
 for(let t of body){if(/^(related (stories|news)|संबंधित खबरें|इन्हें भी पढ़ें|और खबरें|all rights reserved|विज्ञापन समाप्त|copyright)/i.test(t))break
 if(t!==head&&t.length>20&&!noise(t)&&!out.includes(t))out.push(t)}
-if(!head||!out.length||/just a moment|checking your browser|captcha|access denied|verify you are human/i.test(head))return null
+if(!head||!out.length||/^(?:please wait|just a moment|verifying|checking your browser|attention required|one moment)|^(?:access (?:denied|restricted)|(?:404|403)?\W*(?:page )?not found|(?:403 )?forbidden|(?:you have been )?blocked|enable javascript.*|captcha)\W*$|verify you are human/i.test(head))return null
 let images=[],photo=''
 for(let e of frag.querySelectorAll('img')){
 let v=e.getAttribute('data-src')||e.getAttribute('src')
@@ -68,7 +68,7 @@ $('clip').ondragover=e=>e.preventDefault()
 $('clip').ondrop=e=>{e.preventDefault();importCopy(e.dataTransfer.getData('text/plain'),e.dataTransfer.getData('text/html'))}
 function refreshReader(){
 let active=inExtension||document.documentElement.dataset.mookReader
-$('readerState').textContent=active?'ब्राउज़र सहायक जुड़ा है':'बिना एक्सटेंशन · लिंक या कॉपी की हुई खबर'
+$('readerState').innerHTML=active?'● ब्राउज़र सहायक जुड़ा है':'<button data-do=helper>⚡ एक क्लिक में खबर लाना चालू करें</button>'
 }
 refreshReader();window.addEventListener('load',refreshReader)
 

@@ -1,1 +1,21 @@
-# mooknayak-studio
+# The Mooknayak Studio
+
+Live: https://racxyz.github.io/mooknayak-studio/
+
+Turns a story from the Hindi, English or Marathi site into five branded graphics with captions and hashtags.
+
+## Getting a story in
+themooknayak.com does not let other sites read its pages, and it shows a Cloudflare check. So the story is read in the editor's own browser:
+
+1. **Bookmark button** ("स्टूडियो में भेजें"): open a story, click the bookmark. Set up from the ⚡ button in the studio.
+2. **Chrome helper**: load this folder (or the ZIP from the ⚡ panel) at `chrome://extensions` → Load unpacked. Then pasting a link is enough.
+3. Copy and paste the story text.
+
+## Files
+- `design.js` – the five layouts and the caption writer
+- `publish.js` – publishing centre and WhatsApp centre
+- `helper.js` – bookmark button and helper download
+- `reader.js`, `media.js`, `paste.js`, `auto.js` – reading a story
+- `extension.js`, `bridge.js`, `manifest.json` – Chrome helper
+
+When a file is added, list it in `sw.js` and in `actions.getHelper` in `helper.js`.

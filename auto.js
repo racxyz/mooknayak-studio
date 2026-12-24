@@ -5,12 +5,12 @@ if(!document.documentElement.dataset.mookReader)return null
 return new Promise(resolve=>{
 let id=crypto.randomUUID(),done=v=>{clearTimeout(timer);window.removeEventListener('message',receive);resolve(v)}
 function receive(e){if(e.origin===location.origin&&e.source===window&&e.data?.kind==='mook-result'&&e.data.id===id)done(e.data.result)}
-let timer=setTimeout(()=>done(null),27000)
+let timer=setTimeout(()=>done(null),task==='read'?115000:27000)
 window.addEventListener('message',receive);window.postMessage({kind:'mook-read',id,url,task},location.origin)
 })}
 async function getSource(url,photo=false){
 const dest=hosted?(photo?'/image':'/read')+'?url='+encodeURIComponent(url):url
-let r=await fetch(dest,{signal:AbortSignal.timeout(photo?5000:8500),credentials:hosted?'same-origin':'omit'})
+let r=await fetch(dest,{signal:AbortSignal.timeout(photo?5000:8500),credentials:hosted?'same-origin':inExtension&&!photo?'include':'omit'})
 if(!r.ok||(!hosted&&!photo&&!valid(r.url)))throw Error()
 return r}
 async function photoOf(a){
@@ -81,13 +81,13 @@ if(pic){base.pic=pic;await render()}
 setProgress('स्थानीय एआई की जाँच जारी है…')
 let o=await pending
 if(id!==request||d!==base||before!==JSON.stringify(d.caps)){if(id===request)setProgress('आपके संपादन सुरक्षित हैं।');return}
-d={...base,head:o.head,desc:o.desc,method:(a.pasted?'पेस्ट की गई खबर · ':a.xml?'XML · ':'')+o.method,caps:undefined}
+d={...base,head:o.head,desc:o.desc,method:(a.sent?'खुले पेज से मिली खबर · ':a.pasted?'पेस्ट की गई खबर · ':a.xml?'XML · ':'')+o.method,caps:undefined}
 if(o.generated)d.caps=o.generated.map(c=>[c,u,o.hashtags.length>=2?o.hashtags.join(' '):tags()].join('\n\n'))
 await render();if(id===request)setProgress(pic?'पाँच डिज़ाइन तैयार हैं। प्रकाशन से पहले विवरण जाँचें।':'खबर मिली, मूल फोटो नहीं मिली। डिज़ाइन बदलें से जोड़ें।')
 }catch(e){if(id!==request)return
 if(a?.head){setProgress('खबर मिली लेकिन डिज़ाइन नहीं बना। फोटो बदलकर फिर कोशिश करें।');return}
-setProgress('सीधे आयात की अनुमति नहीं मिली। नीचे खुली खबर पेस्ट करें।')
-fallbackPanel(u,'वेबसाइट ने स्टूडियो को लेख नहीं दिया। ये दो कदम आज़माएं। ब्राउज़र में सत्यापन आए तो उसे पहले पूरा करें।')}}
+setProgress('वेबसाइट ने लिंक से सीधे पढ़ने की अनुमति नहीं दी। नीचे के दो कदम करें।')
+fallbackPanel(u,'वेबसाइट की सुरक्षा दूसरी साइट को खबर नहीं पढ़ने देती। खबर अपने ब्राउज़र में खोलें और वहीं से एक क्लिक में भेजें। सत्यापन आए तो पहले उसे पूरा करें।')}}
 function setProgress(t){$('status').textContent=t}
 let lastPaste
 $('url').oninput=()=>{request++;clearTimeout(lastPaste);setProgress('');$('problem').hidden=true}
