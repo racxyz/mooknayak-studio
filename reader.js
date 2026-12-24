@@ -13,7 +13,7 @@ if(!head||/^(?:please wait|just a moment|verifying|checking your browser|attenti
 let feeds=[...doc.querySelectorAll('link[rel="alternate"][type*="xml"]')].map(e=>{try{return new URL(e.getAttribute('href'),base).href}catch{return ''}})
 let images=[meta('og:image:url'),doc.querySelector('link[rel="image_src"]')?.getAttribute('href'),meta('og:image:secure_url','og:image','twitter:image','twitter:image:src'),...[a.image].flat().map(x=>x?.url||x?.contentUrl||x)]
 for(let im of [...doc.querySelectorAll('article img,figure img,main img,[class*="hero"] img')].slice(0,6)){images.push(im.currentSrc,im.getAttribute('data-src'),im.getAttribute('data-original'),im.getAttribute('data-lazy-src'),im.getAttribute('src'),im.getAttribute('srcset')?.split(',').pop()?.trim().split(' ')[0])}
-images=images.filter(v=>typeof v==='string'&&v&&!/^data:|logo|favicon|avatar|placeholder/i.test(v)).map(v=>{try{return new URL(v,base).href}catch{return ''}}).filter(v=>/^https:\/\//.test(v))
+images=images.filter(v=>typeof v==='string'&&v&&!/^data:|logo|favicon|avatar|placeholder/i.test(v)).map(v=>{try{return new URL(v,base).href.replace(/^http:/,'https:')}catch{return ''}}).filter(v=>/^https:\/\//.test(v))
 return {feeds,head:head.replace(/\s+[|–-]\s+(?:The Mooknayak|द मूकनायक).*$/i,'').slice(0,280),text:text.slice(0,16000),desc:desc.slice(0,700),images:[...new Set(images)].slice(0,5)}
 }
 // TextRank scores full sentences. No invented facts or isolated numbers.

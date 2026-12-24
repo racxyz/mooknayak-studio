@@ -84,7 +84,7 @@ let y0=H*(wide?0:tall?.44:.43);g.save();if(wide)poly([[640,0],[1080,0],[1080,H],
 if(wide)pic(540,0,540,H,true);else pic(0,y0-40,1080,H-y0+40,true);g.globalCompositeOperation='multiply';box(0,0,1080,H,'#ffe37a');g.restore()
 g.strokeStyle=INK;g.lineWidth=16;g.beginPath();if(wide){g.moveTo(640,-10);g.lineTo(560,H+10)}else{g.moveTo(-10,y0+91);g.lineTo(1090,y0-41)}g.stroke()
 if(!wide)dots(700,40,13,6,30,'#0712291c',1)
-let area=wide?[48,H*.25,490,H*.6,56]:[58,tall?200:150,964,y0-(tall?220:165),88]
+let area=wide?[48,H*.25,490,H*.6,56]:[58,tall?205:172,964,y0-(tall?225:190),88]
 g.save();if(!wide){g.translate(540,y0/2);g.rotate(-.02);g.translate(-540,-y0/2)}
 lines(title,...area,(k,n)=>n>1&&k%2===1?[SUN,INK]:[INK,''],'left',1.38);g.restore()
 if(wide){logoAt(56,34,LW-10,'',INK);box(0,H-44,560,44,INK);txt(site,48,H-14,22,SUN)}

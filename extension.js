@@ -38,7 +38,7 @@ loadPage(m.url,s.tab?.id).then(reply).catch(()=>reply(null));return true
 })
 async function enrich(a){
 for(let src of a.images.slice(0,2))try{
-if(!/^https:\/\/(?:(?:images|media|gumlet)\.assettype\.com|images\.quintype\.com|(?:www\.|marathi\.|en\.)?themooknayak\.com)\//.test(src))continue
+if(!/^https:\/\/(?:(?:[a-z0-9-]+\.)*(?:assettype|quintype)\.com|(?:www\.|marathi\.|en\.)?themooknayak\.com)\//.test(src))continue
 let r=await fetch(src,{credentials:'omit',signal:AbortSignal.timeout(6000)}),b=await r.blob()
 if(!r.ok||b.size>6500000||!/^image\/(jpeg|webp|avif|png)$/.test(b.type))continue
 let bytes=new Uint8Array(await b.arrayBuffer()),s=''

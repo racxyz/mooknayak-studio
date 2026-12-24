@@ -25,11 +25,12 @@ head=parse(head);desc=parse(desc);body=parse(body)
 return {head:head.slice(0,280),desc:desc.slice(0,700),text:body.slice(0,16000),images:[...new Set(images.filter(Boolean).map(x=>{try{return new URL(x,url).href}catch{return ''}}).filter(s=>/^https:/.test(s)))],xml:true}
 }
 return null}
-function feedsFor(url,extras=[]){
+// Common feed addresses are tried only when the person asks for an XML search.
+function feedsFor(url,extras=[],guess=false){
 let root=new URL(url).origin,custom=get('xml-'+root,'')
-return [...new Set([custom,...extras,root+'/rss',root+'/feed.xml',root+'/rss.xml',root+'/sitemap.xml'].filter(v=>valid(v)&&new URL(v).origin===root))].slice(0,6)}
-async function fromXML(u,extras=[]){
-let urls=feedsFor(u,extras)
+return [...new Set([custom,...extras,...(guess?[root+'/rss',root+'/feed.xml',root+'/rss.xml',root+'/sitemap.xml']:[])].filter(v=>valid(v)&&new URL(v).origin===root))].slice(0,6)}
+async function fromXML(u,extras=[],guess=false){
+let urls=feedsFor(u,extras,guess)
 for(let i=0;i<urls.length;i+=2){
 let found=await Promise.all(urls.slice(i,i+2).map(async url=>{try{
 if(!inExtension&&document.documentElement.dataset.mookReader){let res=await bridge(url,'feed');return xmlStory(res?.text,u)}
@@ -80,7 +81,7 @@ let u=$('articleXml').value.trim(),v=$('feedUrl').value.trim(),f=$('feedFile').f
 if(!valid(u)||v&&(!valid(v)||new URL(v).origin!==new URL(u).origin)){el.textContent='खबर और फ़ीड एक ही संस्करण के HTTPS लिंक होने चाहिए।';return}
 if(v)save('xml-'+new URL(u).origin,v)
 el.textContent='XML में लेख खोज रहे हैं…'
-let x=f?xmlStory(await f.text(),u):await fromXML(u)
+let x=f?xmlStory(await f.text(),u):await fromXML(u,[],true)
 if(!x){el.textContent='मिलती हुई खबर नहीं मिली या फ़ीड नहीं खुली। सही लिंक और XML जाँचें।';return}
 let a=mergeFeed(storyKey(d.url)===storyKey(u)?{head:d.head,text:d.desc,desc:d.desc,images:[]}:null,x)
 if(!a){el.textContent='इस साइटमैप में केवल लिंक है। शीर्षक वाली RSS फ़ीड चुनें।';return}

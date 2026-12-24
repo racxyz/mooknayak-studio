@@ -10,17 +10,19 @@ window.addEventListener('message',receive);window.postMessage({kind:'mook-read',
 })}
 async function getSource(url,photo=false){
 const dest=hosted?(photo?'/image':'/read')+'?url='+encodeURIComponent(url):url
-let r=await fetch(dest,{signal:AbortSignal.timeout(photo?5000:8500),credentials:hosted?'same-origin':inExtension&&!photo?'include':'omit'})
+let r=await fetch(dest,{signal:AbortSignal.timeout(photo?12000:8500),credentials:hosted?'same-origin':inExtension&&!photo?'include':'omit'})
 if(!r.ok||(!hosted&&!photo&&!valid(r.url)))throw Error()
 return r}
 async function photoOf(a){
-if(!inExtension&&document.documentElement.dataset.mookReader&&!a.photo&&a.images.length){try{a.photo=(await bridge(a.images[0],'image'))?.photo}catch{}}
-if(/^data:image\/(png|jpeg|webp|avif);base64,/.test(a.photo||''))try{return compress(await img(a.photo))}catch{}
-for(let v of a.images.slice(0,5))try{
-if(!/^(?:(?:www|en|marathi)\.)?themooknayak\.com$|^(?:images|media|gumlet)\.assettype\.com$|^images\.quintype\.com$/.test(new URL(v).hostname))continue
+let use=async v=>/^data:image\/(png|jpeg|webp|avif);base64,/.test(v||'')?compress(await img(v)):''
+try{let p=await use(a.photo);if(p)return p}catch{}
+let list=a.images.slice(0,5).filter(v=>{try{let u=new URL(v);return u.protocol==='https:'&&/^(?:(?:www|en|marathi)\.)?themooknayak\.com$|^(?:[a-z0-9-]+\.)*(?:assettype|quintype)\.com$/.test(u.hostname)}catch{return false}})
+// The photo servers allow direct reads, so the helper is only a fallback.
+for(let v of list)try{
 let b=await (await getSource(v,true)).blob()
 if(b.size<1e7&&/^image\/(png|jpeg|webp|avif)/.test(b.type))return compress(await img(await readFile(b)))
 }catch{}
+if(!inExtension&&document.documentElement.dataset.mookReader&&list.length)try{return await use((await bridge(list[0],'image'))?.photo)}catch{}
 return ''}
 async function generateStory(a,lang){
 let fallback={head:a.head,desc:rankedSummary(a),method:'मूल शीर्षक · स्वचालित सार'}

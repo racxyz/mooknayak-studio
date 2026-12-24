@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "द मूकनायक न्यूज़रूम",
-  "version": "4.1.0",
+  "version": "4.1.1",
   "permissions": [
     "storage",
     "scripting",
@@ -9,11 +9,9 @@
   ],
   "host_permissions": [
     "https://*.themooknayak.com/*",
-    "https://images.assettype.com/*",
-    "http://127.0.0.1/*",
-    "https://media.assettype.com/*",
-    "https://gumlet.assettype.com/*",
-    "https://images.quintype.com/*"
+    "https://*.assettype.com/*",
+    "https://*.quintype.com/*",
+    "http://127.0.0.1/*"
   ],
   "action": {
     "default_title": "खबर से पाँच ग्राफ़िक्स बनाएं"
@@ -33,5 +31,8 @@
       ],
       "run_at": "document_start"
     }
-  ]
+  ],
+  "icons": {
+    "128": "icon.png"
+  }
 }
