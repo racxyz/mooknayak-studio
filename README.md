@@ -20,3 +20,6 @@ themooknayak.com does not let other sites read its pages, and it shows a Cloudfl
 
 When a file changes, raise the `?v=` number in `index.html` and `key` in `sw.js`, so browsers do not mix old and new files.
 When a file is added, list it in `sw.js` and in `actions.getHelper` in `helper.js`.
+
+## Brand colours
+Navy `#304862`, red `#a72822`, and white. `NAVY` and `RED` at the top of `design.js` set them for all ten designs.
