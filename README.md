@@ -12,7 +12,8 @@ themooknayak.com does not let other sites read its pages, and it shows a Cloudfl
 3. Copy and paste the story text.
 
 ## Files
-- `design.js` – the ten layouts and the caption writer
+- `caption.js` – the summary, the captions and the brief for an AI
+- `design.js` – the ten layouts
 - `publish.js` – publishing centre and WhatsApp centre
 - `helper.js` – bookmark button and helper download
 - `reader.js`, `media.js`, `paste.js`, `auto.js` – reading a story

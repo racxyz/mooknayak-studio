@@ -28,7 +28,7 @@ $('bm').onclick=e=>{e.preventDefault();note('इसे दबाएं नही
 actions.copyBm=async()=>{await navigator.clipboard.writeText(bookmarklet());note('बुकमार्क का पता कॉपी हो गया।')}
 actions.getHelper=async()=>{
 note('सहायक तैयार हो रहा है…')
-let list=['manifest.json','extension.js','bridge.js','reader.js','index.html','style.css','design.js','publish.js','app.js','media.js','auto.js','paste.js','helper.js','icons.js','zip.js','logo.png','icon.png','photo.jpg','NotoSansDevanagari-Bold.ttf','NotoSansDevanagari-Regular.ttf','fonts.txt','lucide.txt'],z=new JSZip
+let list=['manifest.json','extension.js','bridge.js','reader.js','index.html','style.css','caption.js','design.js','publish.js','app.js','media.js','auto.js','paste.js','helper.js','icons.js','zip.js','logo.png','icon.png','photo.jpg','NotoSansDevanagari-Bold.ttf','NotoSansDevanagari-Regular.ttf','fonts.txt','lucide.txt'],z=new JSZip
 await Promise.all(list.map(async f=>{let r=await fetch(f);if(!r.ok)throw Error(f);z.file('mooknayak-helper/'+f,await r.blob())}))
 download(await z.generateAsync({type:'blob'}),'mooknayak-helper.zip');note('सहायक डाउनलोड हो गया।')}
 if(!inExtension)window.name='mookstudio'

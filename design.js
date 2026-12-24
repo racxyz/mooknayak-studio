@@ -143,14 +143,3 @@ if(wide){cy=H*.17;let cw=590;box(e,cy,cw,H*.66,'#fff');box(e,cy,14,H*.66,RED);le
 else{let lb=logoAt(e+8,(y1-LW*logo.height/logo.width)/2,LW)
 box(e+30,cy,1080-2*e-60,ch,'#fff');box(e+30,cy,16,ch,RED);chip(label,e+30,cy-49,30,RED,'#fff');lines(title,e+80,cy+20,1080-2*e-150,ch-40,84,()=>[NAVY,''],'left',1.3);txt(site,540,H-30,30,'#fff','center')}}
 }
-
-const copylines={
-hi:{hook:['🔴 इस खबर को नज़रअंदाज़ न करें','❓ यह मुद्दा क्यों अहम है?','📢 जो सुर्खियों से छूट जाता है','📰 आज की ज़रूरी खबर','✊ बात हक़ और बराबरी की','🔎 क्या है पूरा मामला?','📌 यह जानना आपके लिए ज़रूरी है','🗞️ सीधे खबर पर','💬 इस पर बात होनी चाहिए','👁️ नज़र इस खबर पर'],end:['पूरी खबर पढ़ें 👇','पढ़िए और समझिए 👇','आपकी राय क्या है? कमेंट में लिखें।','पढ़ें और दूसरों तक पहुँचाएं 👇','इसे साझा करें, ताकि बात दूर तक जाए।']},
-en:{hook:['🔴 Do not scroll past this one','❓ Why does this matter?','📢 The story behind the headlines','📰 Today’s essential read','✊ A question of rights and equality','🔎 What is the full story?','📌 What you need to know','🗞️ Straight to the story','💬 This needs a conversation','👁️ Keep an eye on this'],end:['Read the full story 👇','Read it in full 👇','What do you think? Tell us in the comments.','Read and pass it on 👇','Share it so more people know.']},
-mr:{hook:['🔴 या बातमीकडे दुर्लक्ष करू नका','❓ हा मुद्दा महत्त्वाचा का आहे?','📢 मथळ्यांमागची गोष्ट','📰 आजची महत्त्वाची बातमी','✊ प्रश्न हक्क आणि समतेचा','🔎 नेमके प्रकरण काय?','📌 हे माहीत असायला हवे','🗞️ थेट बातमी','💬 यावर चर्चा व्हायला हवी','👁️ लक्ष या बातमीवर'],end:['सविस्तर बातमी वाचा 👇','संपूर्ण वृत्त वाचा 👇','तुमचे मत काय? कमेंटमध्ये लिहा.','वाचा आणि इतरांपर्यंत पोहोचवा 👇','शेअर करा, आवाज दूरवर पोहोचू द्या.']}}
-// Hooks add no facts. The headline and summary always come from the story.
-function caption(i){
-let t=copylines[d.lang]||copylines.hi,hook=t.hook[(i+Math.floor(i/10)*3)%10],end=t.end[(i+Math.floor(i/5)*2)%5],desc=(d.desc||'').trim()===d.head.trim()?'':(d.desc||'').trim(),first=desc.split(/(?<=[।!?])\s*|(?<=[a-z\d]{3}\.)\s+/)[0]||''
-let body=[[hook,d.head,desc,end],[hook+'\n'+d.head,desc,end],[i%10===7?hook+(first?'\n'+first:''):first&&first!==d.head?first:hook,d.head,end],[hook,d.head,end],[d.head,desc,hook+'\n'+end]][i%5]
-if(!d.url)body=body.map(x=>x===end?end.replace(' 👇',''):x)
-return [...body,d.url,tags()].filter(Boolean).join('\n\n')}
