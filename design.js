@@ -9,6 +9,11 @@ if(!part||part.length<2)return d.lang==='en'?'THE MOOKNAYAK':'द मूकन�
 let key=part[0].toLowerCase()
 if(d.lang==='en'){let t=key.replace(/-/g,' ').toUpperCase().slice(0,22);return /^(DALIT|TRIBAL|WOMEN|MINORITY|LGBTQ\W*|FARMERS?)$/.test(t)?t+' NEWS':t}
 let map=sections[d.lang]||sections.hi,hit=Object.keys(map).find(k=>key.startsWith(k));return hit?map[hit]:'द मूकनायक'}
+// The address printed on a graphic is the site the story came from. Without a link, the chosen language decides.
+function siteName(){
+let host='';try{host=new URL(d.url).hostname}catch{}
+let part=host?host.split('.')[0]:{en:'en',mr:'marathi'}[d.lang]
+return (part==='en'||part==='marathi'?part+'.':'')+'themooknayak.com'}
 function draw(c,j){
 let [w,h]=$('size').value.split(' × ').map(Number);c.width=w;c.height=h
 let g=c.getContext('2d'),H=1080*h/w,wide=H<800,tall=H>1300,B=brand.color,title=d.head.trim(),label=kicker()
@@ -44,7 +49,7 @@ function chip(t,x,y,s,bg,col,right=false){font(s);let m=g.measureText(t).width+s
 // The pen nib is taken from the idea in the masthead logo.
 function nib(x,y,a,b){g.beginPath();g.moveTo(x+a/2,y+b);g.bezierCurveTo(x+a*.36,y+b*.76,x,y+b*.62,x,y+b*.4);g.bezierCurveTo(x,y+b*.24,x+a*.13,y+b*.1,x+a*.17,y);g.lineTo(x+a*.83,y);g.bezierCurveTo(x+a*.87,y+b*.1,x+a,y+b*.24,x+a,y+b*.4);g.bezierCurveTo(x+a,y+b*.62,x+a*.64,y+b*.76,x+a/2,y+b);g.closePath()}
 function dots(x,y,cols,rows,gap,col,grow=0){g.fillStyle=col;for(let i=0;i<cols;i++)for(let k=0;k<rows;k++){let r=gap*.13+grow*(i/cols)*gap*.27;g.beginPath();g.arc(x+i*gap,y+k*gap,r,0,7);g.fill()}}
-const site='themooknayak.com',LW=wide?235:300
+const site=siteName(),LW=wide?235:300
 // Last line of a headline: white on a brand-red strip.
 const W=(k,n)=>['#fff',k===n-1&&n>1?RED:'']
 const shade=(x,y,b)=>{let v=g.createLinearGradient(0,y,0,y+b);v.addColorStop(0,'#182636d9');v.addColorStop(1,'#18263600');box(x,y,1080,b,v)}
@@ -139,7 +144,7 @@ chip(label,1030,44,30,'#fff',NAVY,true);let top=P[1]+P[3]+62;lines(title,50,top,
 
 if(j===9){ // Kavar: a framed cover with the headline on a card
 let e=wide?22:34;box(0,0,1080,H,NAVY);let y1=wide?0:118,b1=wide?0:86,ch=H*(tall?.32:.37),cy=H-b1-ch-6;pic(e,wide?e:y1,1080-2*e,wide?H-2*e:cy-y1+44)
-if(wide){cy=H*.17;let cw=590;box(e,cy,cw,H*.66,'#fff');box(e,cy,14,H*.66,RED);let lb=logoAt(e+44,cy+20,LW-10,NAVY);box(e+44,cy+lb+32,cw-88,3,NAVY);lines(title,e+44,cy+lb+44,cw-82,H*.66-lb-66,52,()=>[NAVY,''],'left',1.3);chip(label,1080-e,e,23,RED,'#fff',true);box(e,cy+H*.66,250,40,NAVY);txt(site,e+16,cy+H*.66+28,22,'#fff')}
+if(wide){cy=H*.17;let cw=590;box(e,cy,cw,H*.66,'#fff');box(e,cy,14,H*.66,RED);let lb=logoAt(e+44,cy+20,LW-10,NAVY);box(e+44,cy+lb+32,cw-88,3,NAVY);lines(title,e+44,cy+lb+44,cw-82,H*.66-lb-66,52,()=>[NAVY,''],'left',1.3);chip(label,1080-e,e,23,RED,'#fff',true);font(22);box(e,cy+H*.66,g.measureText(site).width+32,40,NAVY);txt(site,e+16,cy+H*.66+28,22,'#fff')}
 else{let lb=logoAt(e+8,(y1-LW*logo.height/logo.width)/2,LW)
 box(e+30,cy,1080-2*e-60,ch,'#fff');box(e+30,cy,16,ch,RED);chip(label,e+30,cy-49,30,RED,'#fff');lines(title,e+80,cy+20,1080-2*e-150,ch-40,84,()=>[NAVY,''],'left',1.3);txt(site,540,H-30,30,'#fff','center')}}
 }
