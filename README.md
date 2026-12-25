@@ -14,6 +14,7 @@ themooknayak.com does not let other sites read its pages, and it shows a Cloudfl
 ## Files
 - `caption.js` – the summary, the captions and the brief for an AI
 - `design.js` – the ten layouts
+- `logo.png` (Hindi), `logo-en*.png`, `logo-mr*.png` – picked by the story's site; `-color` is for light backgrounds
 - `publish.js` – publishing centre and WhatsApp centre
 - `helper.js` – bookmark button and helper download
 - `reader.js`, `media.js`, `paste.js`, `auto.js` – reading a story

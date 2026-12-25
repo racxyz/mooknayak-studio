@@ -9,14 +9,15 @@ if(!part||part.length<2)return d.lang==='en'?'THE MOOKNAYAK':'द मूकन�
 let key=part[0].toLowerCase()
 if(d.lang==='en'){let t=key.replace(/-/g,' ').toUpperCase().slice(0,22);return /^(DALIT|TRIBAL|WOMEN|MINORITY|LGBTQ\W*|FARMERS?)$/.test(t)?t+' NEWS':t}
 let map=sections[d.lang]||sections.hi,hit=Object.keys(map).find(k=>key.startsWith(k));return hit?map[hit]:'द मूकनायक'}
-// The address printed on a graphic is the site the story came from. Without a link, the chosen language decides.
-function siteName(){
+// The site a story came from sets the address and logo on a graphic. Without a link, the chosen language decides.
+function siteKey(){
 let host='';try{host=new URL(d.url).hostname}catch{}
-let part=host?host.split('.')[0]:{en:'en',mr:'marathi'}[d.lang]
-return (part==='en'||part==='marathi'?part+'.':'')+'themooknayak.com'}
+if(host)return host.startsWith('en.')?'en':host.startsWith('marathi.')?'mr':'hi'
+return d.lang==='en'||d.lang==='mr'?d.lang:'hi'}
+const siteName=()=>({hi:'',en:'en.',mr:'marathi.'})[siteKey()]+'themooknayak.com'
 function draw(c,j){
 let [w,h]=$('size').value.split(' × ').map(Number);c.width=w;c.height=h
-let g=c.getContext('2d'),H=1080*h/w,wide=H<800,tall=H>1300,B=brand.color,title=d.head.trim(),label=kicker()
+let g=c.getContext('2d'),H=1080*h/w,wide=H<800,tall=H>1300,B=brand.color,title=d.head.trim(),label=kicker(),own=siteKey(),logo=logos[own]
 g.scale(w/1080,w/1080);g.imageSmoothingQuality='high'
 const box=(x,y,a,b,col)=>{g.fillStyle=col;g.fillRect(x,y,a,b)}
 const font=(s,bold=true)=>g.font=(bold?'bold ':'')+s+'px dev, sans-serif'
@@ -39,8 +40,10 @@ arr.forEach((v,k)=>{let [col,hi]=style(k,arr.length),base=top+step*k+step*.5+s*.
 if(hi){font(s);let m=g.measureText(v).width,p=s*.2;box((align==='center'?X-m/2:X)-p,base-s*.97,m+p*2,step*.985,hi)}
 txt(v,X,base,s,col,align)})
 return {top,bottom:top+arr.length*step,s}}
+// tint means a light background: the English and Marathi logos have their own coloured version for it.
 function logoAt(x,y,a,tint,plate){
 let b=a*logo.height/logo.width
+if(tint&&own!=='hi'){let v=logos[own+'Color'];g.drawImage(v,x,y,a,a*v.height/v.width);return b}
 if(tint&&brand.logo!=='logo.png'){tint='';plate=plate||NAVY}
 if(plate)box(x-16,y-13,a+32,b+26,plate)
 if(!tint){g.drawImage(logo,x,y,a,b);return b}
@@ -105,7 +108,7 @@ let nw=wide?H*.72:tall?700:640,nh=wide?H*.94:tall?H*.5:H*.6,nx=wide?1080-nw-36:t
 g.save();g.shadowColor='#0008';g.shadowBlur=40;g.shadowOffsetY=14;nib(nx-12,ny-12,nw+24,nh+30);g.fillStyle='#fff';g.fill();g.restore()
 g.save();nib(nx,ny,nw,nh);g.clip();pic(nx,ny,nw,nh);g.restore()
 let hx=nx+nw/2,hy=ny+nh*.6;g.strokeStyle='#fff';g.lineWidth=8;g.beginPath();g.moveTo(hx,hy+26);g.lineTo(hx,ny+nh+8);g.stroke();g.fillStyle='#fff';g.beginPath();g.arc(hx,hy,28,0,7);g.fill();g.fillStyle=RED;g.beginPath();g.arc(hx,hy,15,0,7);g.fill()
-let lb=logoAt(54,wide?34:52,LW)
+let lb=logoAt(54,wide?34:52-Math.max(0,LW*logo.height/logo.width-78)*2,LW)
 if(wide){chip(label,54,34+lb+22,23,RED,'#fff');lines(title,54,34+lb+70,nx-80,H-lb-170,56,(k,n)=>['#fff',k===n-1&&n>1?RED:''],'left',1.32);txt(site,54,H-22,22,'#ffffffcc')}
 else if(tall){chip(label,1026,60,31,RED,'#fff',true);lines(title,60,ny+nh+30,960,H-ny-nh-120,92,(k,n)=>['#fff',k===n-1&&n>1?RED:''],'center');txt(site,540,H-40,30,'#ffffffcc','center')}
 else{chip(label,54,52+lb+34,31,RED,'#fff');let top=ny+nh+30;lines(title,54,top,972,H-top-70,84,(k,n)=>['#fff',k===n-1&&n>1?RED:''],'left',1.3);txt(site,1026,H-28,27,'#ffffffcc','right')}}
@@ -113,7 +116,7 @@ if(j===5){ // Shirorekha: the headline hangs from the line of the masthead
 let ph=wide?H:H*(tall?.6:.56);if(wide){pic(500,0,580,H);box(0,0,540,H,NAVY);box(540,0,14,H,RED)}
 else{pic(0,0,1080,ph+4);box(0,ph,1080,H-ph,NAVY)}
 if(wide){let lb=logoAt(46,34,LW);chip(label,46,34+lb+24,22,RED,'#fff');lines(title,46,H*.35,456,H*.5,52,W,'left',1.32);txt(site,46,H-28,22,MIST)}
-else{let tw=LW+76;box(0,ph-74,tw,76,NAVY);poly([[tw,ph-74],[tw+70,ph+2],[tw,ph+2]]);g.fillStyle=NAVY;g.fill();logoAt(46,ph-52,LW)
+else{let tw=LW+76;box(0,ph-74,tw,76,NAVY);poly([[tw,ph-74],[tw+70,ph+2],[tw,ph+2]]);g.fillStyle=NAVY;g.fill();logoAt(46,ph+25-LW*logo.height/logo.width,LW)
 box(0,ph+34,1080,16,RED);for(let x of [120,960])box(x,ph+50,16,22,RED)
 lines(title,50,ph+70,980,H-ph-140,92,W,'left',1.3);txt(site,50,H-28,27,MIST);chip(label,1030,40,30,RED,'#fff',true)}}
 
