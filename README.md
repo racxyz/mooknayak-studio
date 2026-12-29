@@ -1,8 +1,43 @@
 # The Mooknayak Studio
 
-Live: https://racxyz.github.io/mooknayak-studio/
+[Open the studio](https://racxyz.github.io/mooknayak-studio/) · [Try a sample](#try-a-story) · [Contribute](CONTRIBUTING.md) · [Report a security issue](SECURITY.md)
 
-Turns a story from the Hindi, English or Marathi site into ten branded graphics with captions and hashtags.
+Turn one Hindi, English or Marathi article into **ten social graphics** with editable captions, summaries and hashtags. The studio runs in the browser and is tailored to [The Mooknayak](https://www.themooknayak.com/).
+
+![Hindi demo showing ten layouts for a sample explainer about Parliament](docs/designs.jpg)
+
+## Try a story
+
+1. Open the studio and choose **नई खबर** for manual entry. Enter a headline and summary, select a language and choose a photo you can publish.
+2. Select **दस डिज़ाइन तैयार करें**. Compare the ten layouts and adjust the crop, headline or text size.
+3. Check names, numbers, quotations and image rights against the original. Review the caption before downloading a graphic or sharing it on WhatsApp.
+
+**हिंदी में शुरुआत** — अपनी खबर का शीर्षक और सार लिखें। तस्वीर चुनें और दस डिज़ाइनों में से अपनी पसंद का ग्राफ़िक डाउनलोड करें।
+
+<details>
+<summary>View the starting screen</summary>
+
+![The studio home screen with the bundled example](docs/start.jpg)
+
+</details>
+
+## Why this tool exists
+
+A small editorial desk may need to prepare the same report for several social channels. Studio keeps the headline, image and source together while editors compare layouts. It selects the edition’s logo and source address for stories from The Mooknayak. Other publishers would need to adapt the branding and import rules.
+
+**Reproducible example** — Use the bundled photo and the sample headline “डेमो | संसद में विधेयक से कानून बनने तक क्या होता है?” to reproduce the layout above. The screenshots show sample material. For the first documented release, manual entry was checked in Chromium across all three languages. See [verification notes](docs/checks.md).
+
+## Run locally
+
+With Git and Python 3 installed, run the following commands.
+
+```sh
+git clone https://github.com/racxyz/mooknayak-studio.git
+cd mooknayak-studio
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [localhost](http://127.0.0.1:8000/) and use manual entry or paste text. The Chrome helper connects to the hosted pages listed in `manifest.json`. Review permissions before loading it. Site restrictions can prevent automatic imports.
 
 ## Getting a story in
 themooknayak.com does not let other sites read its pages, and it shows a Cloudflare check. So the story is read in the editor's own browser:
@@ -25,3 +60,19 @@ When a file is added, list it in `sw.js` and in `actions.getHelper` in `helper.j
 
 ## Brand colours
 Navy `#304862`, red `#a72822`, and white. `NAVY` and `RED` at the top of `design.js` set them for all ten designs.
+
+## Maintenance
+
+[**Rajan Chaudhary**](https://github.com/racxyz) · Journalist, author and Assistant Editor at The Mooknayak
+
+Run `node --test tests/studio.test.cjs` from the repository root with Node.js 20 or later. See [contribution guidance](CONTRIBUTING.md) for review and release checks.
+
+### Roadmap
+
+- Add multilingual fixtures for long headlines and mixed-script text.
+- Check text wrapping on narrow screens and improve keyboard navigation.
+- Separate publisher branding from layout code for easier configuration.
+
+## Rights and credits
+
+No project-wide license has been added. Check permissions before reusing code, branding, photographs or editorial content. See [font notices](fonts.txt), [Lucide notices](lucide.txt) and the JSZip notice in `zip.js` for bundled dependencies.
