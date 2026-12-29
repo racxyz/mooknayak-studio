@@ -73,6 +73,10 @@ Run `node --test tests/studio.test.cjs` from the repository root with Node.js 20
 - Check text wrapping on narrow screens and improve keyboard navigation.
 - Separate publisher branding from layout code for easier configuration.
 
-## Rights and credits
+## License and credits
 
-No project-wide license has been added. Check permissions before reusing code, branding, photographs or editorial content. See [font notices](fonts.txt), [Lucide notices](lucide.txt) and the JSZip notice in `zip.js` for bundled dependencies.
+The original Studio code, tests and documentation text are available under the [MIT License](LICENSE). Keep the copyright and permission notices with copies or substantial portions of the software.
+
+The license excludes The Mooknayak’s logos, brand assets, photographs, screenshots and editorial content. It grants no trademark rights. Use your own branding and media unless you have permission to use those assets.
+
+Third-party components retain their own licenses. See the [Noto font notices](fonts.txt), [Lucide notices](lucide.txt) and the JSZip notice in `zip.js`.
