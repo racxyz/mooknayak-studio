@@ -27,7 +27,7 @@ test('avoid duplicate summary lines and omit overflow', () => {
 });
 
 test('service worker cache entries resolve on disk', () => {
-  const {files} = vm.runInNewContext(read('sw.js').split('self.oninstall')[0] + '\n;({files})');
+  const {files} = vm.runInNewContext(read('sw.js').split('// Other tools')[0] + '\n;({files})');
   assert.ok(files.includes('index.html'));
   for (const file of files) assert.ok(fs.existsSync(file), file);
 });
@@ -37,5 +37,18 @@ test('Chrome helper entry points exist', () => {
   const scripts = config.content_scripts.flatMap(entry => entry.js);
   for (const file of [config.background.service_worker, ...scripts, ...Object.values(config.icons)]) {
     assert.ok(fs.statSync(file).isFile(), file);
+  }
+});
+
+test('every file names the same version and new scripts are offline', () => {
+  const {version, notes} = JSON.parse(read('version.json'));
+  assert.ok(notes.length && notes.every(line => line.trim()));
+  assert.ok(read('sw.js').includes("version='" + version + "'"));
+  assert.ok(read('updates.js').includes("VERSION='" + version + "'"));
+  assert.equal(JSON.parse(read('manifest.json')).version, version);
+  const helper = read('helper.js'), sw = read('sw.js');
+  for (const [, file, v] of read('index.html').matchAll(/(?:src|href)="([\w.-]+)\?v=([\d.]+)"/g)) {
+    assert.equal(v, version, file);
+    assert.ok(sw.includes("'" + file + "'") && helper.includes("'" + file + "'"), file);
   }
 });
