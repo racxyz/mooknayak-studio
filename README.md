@@ -55,7 +55,9 @@ themooknayak.com does not let other sites read its pages, and it shows a Cloudfl
 - `reader.js`, `media.js`, `paste.js`, `auto.js` – reading a story
 - `extension.js`, `bridge.js`, `manifest.json` – Chrome helper
 
-When a file changes, raise the `?v=` number in `index.html` and `key` in `sw.js`, so browsers do not mix old and new files.
+- `updates.js`, `version.json` – the notice that offers a new version when the studio opens
+
+Finish every change with `node release.mjs 4.6.0 "क्या बदला"`. It raises the version in all files. Without it, people who already use the studio keep the old copy. The lines in quotes are what they see in the notice.
 When a file is added, list it in `sw.js` and in `actions.getHelper` in `helper.js`.
 
 ## Brand colours
